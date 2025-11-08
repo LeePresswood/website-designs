@@ -3,12 +3,18 @@
 /* ------------------- */
 
 :root {
-    --deep-teal: #335c67;
-    --vintage-cream: #F0EFEB;
-    --charcoal: #223c44;
-    --marigold: #ffb703;
-    --rust-orange: #D95525;
-    --avocado-green: #9CB380;
+    /* Text Colors */
+    --light-text: #F0EFEB;
+    --dark-text: #223c44;
+
+    /* Dark Backgrounds */
+    --dark-teal: #335c67;
+    --dark-purple: #693971;
+    --dark-sienna: #7a2e2e;
+
+    /* Light Backgrounds */
+    --light-marigold: #ffb703;
+    --light-green: #9CB380;
 }
 
 body {
@@ -18,9 +24,10 @@ body {
 }
 
 .container {
-    width: 90%;
-    max-width: 1100px;
-    margin: 0 auto;
+    width: 100%;
+    padding: 0 2rem;
+    margin: 0;
+    box-sizing: border-box;
 }
 
 /* ------------------- */
@@ -28,8 +35,8 @@ body {
 /* ------------------- */
 
 nav, footer {
-    background-color: var(--deep-teal);
-    color: var(--vintage-cream);
+    background-color: var(--dark-teal);
+    color: var(--light-text);
     padding: 1rem 0;
 }
 
@@ -48,7 +55,7 @@ footer {
 .panel-content {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 4rem;
 }
 
 .panel-text, .panel-image {
@@ -65,22 +72,33 @@ footer {
 /* Panel Theming       */
 /* ------------------- */
 
-.dark-panel {
-    background-color: var(--deep-teal);
-    color: var(--vintage-cream);
+/* Base Panel Text Color */
+.panel-dark {
+    color: var(--light-text);
+}
+.panel-light {
+    color: var(--dark-text);
 }
 
-.bright-panel {
-    color: var(--charcoal);
-}
+/* Background Color Utilities */
+.bg-dark-teal { background-color: var(--dark-teal); }
+.bg-dark-purple { background-color: var(--dark-purple); }
+.bg-dark-sienna { background-color: var(--dark-sienna); }
+.bg-light-marigold { background-color: var(--light-marigold); }
+.bg-light-green { background-color: var(--light-green); }
 
-.bright-panel.accent-1 { background-color: var(--marigold); }
-.bright-panel.accent-2 { background-color: var(--rust-orange); }
-.bright-panel.accent-3 { background-color: var(--avocado-green); }
 
-/* Desktop: Flip layout for bright panels */
-.bright-panel .panel-content {
+/* Desktop: Flip layout for every even-numbered panel */
+.panel:nth-child(even) .panel-content {
     flex-direction: row-reverse;
+}
+
+/* Desktop: Align text based on column position */
+.panel-text {
+    text-align: left; /* Default for even panels (text on left) */
+}
+.panel:nth-child(odd) .panel-text {
+    text-align: right; /* For odd panels (text on right) */
 }
 
 
@@ -96,12 +114,16 @@ footer {
     }
 
     .panel-content {
-        flex-direction: column; /* Stack items vertically */
+        flex-direction: column !important; /* Stack items vertically */
     }
 
-    /* On mobile, bright panels should NOT be reversed.
-       This ensures a consistent Image -> Text flow. */
-    .bright-panel .panel-content {
-        flex-direction: column;
+    /* For mobile, reverse the stacking order for even panels */
+    .panel:nth-child(even) .panel-content {
+        flex-direction: column-reverse !important;
+    }
+
+    /* For mobile, center all text */
+    .panel-text {
+        text-align: center !important;
     }
 }
