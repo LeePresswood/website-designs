@@ -1,0 +1,121 @@
+/* ------------------- */
+/* Core & Variables    */
+/* ------------------- */
+:root {
+    --dark-space: #050A18;
+    --white: #FFFFFF;
+    --star-color: rgba(255, 255, 255, 0.7);
+}
+
+/* ------------------- */
+/* Setup & Background  */
+/* ------------------- */
+body {
+    background-color: var(--dark-space);
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: system-ui, sans-serif;
+}
+
+#starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* ------------------- */
+/* Navigation        */
+/* ------------------- */
+.primary-navigation {
+    display: flex;
+    gap: 4rem;
+    z-index: 1; /* Ensure nav is above canvas */
+}
+
+.primary-navigation a {
+    position: relative;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 1.5rem;
+    padding: 0.5rem 0;
+}
+
+/* The main underline element */
+.primary-navigation a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0; /* Start with no width */
+    height: 2px;
+    background: var(--white);
+}
+
+/* The blast-off trail element */
+.primary-navigation a::before {
+    content: '';
+    position: absolute;
+    bottom: 7px;
+    right: -7.5px; /* Nudge to align */
+    width: 15px; /* Length of the trail */
+    height: 2px;
+    background: var(--white);
+    transform: rotate(-45deg) scaleX(0);
+    transform-origin: right;
+    opacity: 0;
+}
+
+/* --- Animation Triggers --- */
+
+/* Trigger the main underline animation */
+.primary-navigation a.animate::after {
+    animation: new-wipe-cycle 0.6s linear forwards;
+}
+
+/* Trigger the blast-off animation with a delay */
+.primary-navigation a.animate::before {
+    animation: blast-off 0.4s ease-out 0.3s forwards;
+}
+
+
+/* --- Keyframe Definitions --- */
+
+/* The main underline animation lifecycle */
+@keyframes new-wipe-cycle {
+    0% {
+        left: 0;
+        width: 0;
+    }
+    40% {
+        left: 0;
+        width: 100%;
+    }
+    60% {
+        left: 0;
+        width: 100%;
+    }
+    100% {
+        left: 100%;
+        width: 0;
+    }
+}
+
+/* The blast-off trail animation */
+@keyframes blast-off {
+    0% {
+        transform: rotate(-45deg) scaleX(1);
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: rotate(-45deg) scaleX(1) translateX(50px);
+        opacity: 0;
+    }
+}

@@ -1,0 +1,88 @@
+/* ------------------- */
+/* Core & Variables    */
+/* ------------------- */
+
+:root {
+    --deep-space: #0D1B2A;
+    --white: #FFFFFF;
+    --invader-green: #39FF14;
+    --invader-pink: #FF1493;
+}
+
+body {
+    background-color: var(--deep-space);
+    color: var(--white);
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin: 0;
+    padding: 2rem;
+}
+
+/* ------------------- */
+/* Structure & Layout  */
+/* ------------------- */
+
+header, main, footer {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+header h1 {
+    font-size: 4rem;
+    color: var(--invader-green);
+    text-shadow: 0 0 10px var(--invader-green);
+}
+
+footer {
+    text-align: center;
+    margin-top: 4rem;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.content-block {
+    margin-bottom: 3rem;
+    border: 2px solid var(--white);
+    padding: 1.5rem;
+}
+
+/* ------------------- */
+/* Typography & Accents */
+/* ------------------- */
+
+h2, h3 {
+    color: var(--invader-green);
+    margin-top: 0;
+}
+
+p {
+    margin: 0 0 1rem 0;
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+.accent-green {
+    color: var(--invader-green);
+}
+
+.accent-pink {
+    color: var(--invader-pink);
+}
+
+.cta-link {
+    display: inline-block;
+    color: var(--deep-space);
+    background-color: var(--invader-green);
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    font-size: 1.5rem;
+}
