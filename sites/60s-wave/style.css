@@ -1,0 +1,107 @@
+/* ------------------- */
+/* Core & Variables    */
+/* ------------------- */
+
+:root {
+    --deep-teal: #335c67;
+    --vintage-cream: #F0EFEB;
+    --charcoal: #223c44;
+    --marigold: #ffb703;
+    --rust-orange: #D95525;
+    --avocado-green: #9CB380;
+}
+
+body {
+    margin: 0;
+    font-family: sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ------------------- */
+/* Structure & Layout  */
+/* ------------------- */
+
+nav, footer {
+    background-color: var(--deep-teal);
+    color: var(--vintage-cream);
+    padding: 1rem 0;
+}
+
+footer {
+    text-align: center;
+}
+
+.panel {
+    min-height: 70vh;
+    padding: 4rem 0;
+    display: flex;
+    align-items: center; /* Vertical centering */
+    justify-content: center;
+}
+
+.panel-content {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.panel-text, .panel-image {
+    flex: 1; /* Each takes up half the space */
+}
+
+.panel-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ------------------- */
+/* Panel Theming       */
+/* ------------------- */
+
+.dark-panel {
+    background-color: var(--deep-teal);
+    color: var(--vintage-cream);
+}
+
+.bright-panel {
+    color: var(--charcoal);
+}
+
+.bright-panel.accent-1 { background-color: var(--marigold); }
+.bright-panel.accent-2 { background-color: var(--rust-orange); }
+.bright-panel.accent-3 { background-color: var(--avocado-green); }
+
+/* Desktop: Flip layout for bright panels */
+.bright-panel .panel-content {
+    flex-direction: row-reverse;
+}
+
+
+/* ------------------- */
+/* Responsive (Mobile) */
+/* ------------------- */
+
+@media (max-width: 768px) {
+    .panel {
+        min-height: auto; /* Remove fixed viewport height */
+        height: auto;
+        padding: 3rem 0;
+    }
+
+    .panel-content {
+        flex-direction: column; /* Stack items vertically */
+    }
+
+    /* On mobile, bright panels should NOT be reversed.
+       This ensures a consistent Image -> Text flow. */
+    .bright-panel .panel-content {
+        flex-direction: column;
+    }
+}
