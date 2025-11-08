@@ -6,111 +6,104 @@ This document outlines the design system, layout, color palette, and responsive 
 
 This design combines two distinct aesthetics:
 
--   **1960s Mid-Century Modern:** A sophisticated, nostalgic color palette (Deep Teal, Marigold, Rust, Avocado).
+-   **1960s Mid-Century Modern:** A sophisticated, nostalgic color palette that has been expanded to include a richer variety of dark and light tones.
 -   **2010s-Era Blogs:** A bold, "stripe" based layout where full-width blocks of color are used to denote new sections of the page.
 
-The result is a highly visual, immersive, single-column design that guides the user through a "story" of content panels.
+The result is a highly visual, immersive, and flexible design that guides the user through a "story" of alternating dark and light content panels.
 
 ## 2. Color Palette
 
-The palette is built on a primary dark base, a soft neutral for text, and a set of distinct, bold accent colors for the "bright" panels.
+The palette is built on a flexible system of dark and light backgrounds, each paired with a high-contrast text color to ensure readability.
 
-| Role           | Name          | Hex       | Usage                                                             |
-| :------------- | :------------ | :-------- | :---------------------------------------------------------------- |
-| **Dark Base**  | Deep Teal     | `#335c67` | The primary background for all "dark" panels and the site footer. |
-| **Light Text** | Vintage Cream | `#F0EFEB` | All text that appears on the `Deep Teal` background.              |
-| **Dark Text**  | Charcoal      | `#223c44` | All text that appears on _any_ of the bright accent backgrounds.  |
-| **Accent 1**   | Marigold      | `#ffb703` | Primary "bright" background.                                      |
-| **Accent 2**   | Rust Orange   | `#D95525` | Secondary "bright" background.                                    |
-| **Accent 3**   | Avocado Green | `#9CB380` | Tertiary "bright" background.                                     |
+### Text Colors
+| Role | Name | Hex | Usage |
+| :--- | :--- | :-- | :---- |
+| **Light Text** | Vintage Cream | `#F0EFEB` | Used on all `panel-dark` backgrounds. |
+| **Dark Text** | Charcoal | `#223c44` | Used on all `panel-light` backgrounds. |
+
+### Dark Backgrounds
+These colors are paired with the `.panel-dark` class.
+| Name | Hex | CSS Utility Class |
+| :--- | :-- | :--- |
+| Dark Teal | `#335c67` | `.bg-dark-teal` |
+| Vintage Purple | `#693971` | `.bg-dark-purple` |
+| Dark Sienna | `#7a2e2e` | `.bg-dark-sienna` |
+
+### Light Backgrounds
+These colors are paired with the `.panel-light` class.
+| Name | Hex | CSS Utility Class |
+| :--- | :-- | :--- |
+| Marigold | `#ffb703` | `.bg-light-marigold` |
+| Avocado Green | `#9CB380` | `.bg-light-green` |
 
 ## 3. Page Structure & Layout
 
-The page is built as a series of alternating "dark" and "bright" full-width panels.
+The page is built as a series of alternating dark and light full-width panels. The system is designed to be flexible.
 
 ### The Panel System
 
-On desktop, each panel is a "chapter" that should take up a significant portion of the screen to create an immersive, focused feel.
+-   **Base Class:** Every panel section must have the `.panel` class.
+-   **Theme Class:** Assign either `.panel-dark` or `.panel-light` to determine the text color.
+-   **Background Class:** Assign a specific background color utility class (e.g., `.bg-dark-teal`, `.bg-light-marigold`).
 
--   **Height:** Each panel (both dark and bright) must have a `min-height: 70vh` (70% of the viewport height).
--   **Padding:** All content within a panel must have generous internal padding on all sides.
--   **Vertical Centering:** The 2-column content block _within_ each panel should be vertically centered to create a balanced, professional look.
+**Example HTML Structure:**
+```html
+<!-- A dark panel with a teal background -->
+<section class="panel panel-dark bg-dark-teal">
+  ...
+</section>
 
----
+<!-- A light panel with a marigold background -->
+<section class="panel panel-light bg-light-marigold">
+  ...
+</section>
+```
 
-### Building Block A: The "Dark" Panel
-
-This is the default, "relief" block.
-
--   **Background:** `Deep Teal` (`#335c67`)
--   **Text Color:** `Vintage Cream` (`#F0EFEB`)
--   **Desktop Layout:** 2 Columns (`[Image]` | `[Text]`)
--   **Mobile Layout:** 1 Column, Stacked (`[Image]` / `[Text]`)
-
-### Building Block B: The "Bright" Panel
-
-This is the accent, "break-up" block.
-
--   **Background:** Rotated Accent (`Marigold`, `Rust`, or `Avocado`)
--   **Text Color:** `Charcoal` (`#223c44`)
--   **Desktop Layout:** 2 Columns, Flipped (`[Text]` | `[Image]`)
--   **Mobile Layout:** 1 Column, Stacked (`[Image]` / `[Text]`)
-
----
+### Alternating Layout
+The layout of the content within the panels alternates automatically using CSS.
+- **Odd-numbered panels** (1, 3, 5...) will have an `Image | Text` layout on desktop.
+- **Even-numbered panels** (2, 4, 6...) will have a `Text | Image` layout on desktop.
 
 ## 4. Responsive Behavior (Mobile)
 
-The dramatic `70vh` horizontal layout **must** adapt on narrow screens to be user-friendly.
+On narrow screens, the layout adapts to be user-friendly while maintaining the alternating pattern.
 
--   **Remove Viewport Height:** On mobile, the `min-height: 70vh` rule is removed. Panel height becomes `height: auto`, determined by the content.
--   **Consistent Vertical Stack:** The layout collapses to a single column. For the best user experience (UX), **all panels** (both dark and bright) should follow the same content order:
-    1.  Image (full-width)
-    2.  Text Block (full-width, below image)
-
-> **UX Rationale:** This `Image -> Text` flow is the most natural way to consume content on a phone. The user gets visual context first, then reads the explanation. The bold, alternating _background color_ provides the "flip" and variety on mobile, rather than the content order.
+-   **Remove Viewport Height:** The `min-height: 70vh` rule is removed, and panel height is determined by the content.
+-   **Alternating Vertical Stack:** The layout collapses to a single column. The stacking order alternates on mobile to match the alternating feel of the desktop view.
+    -   **Odd Panels:** `Image / Text`
+    -   **Even Panels:** `Text / Image`
 
 ## 5. Example Page Flow
 
 A user scrolling down the page would experience the following flow:
 
 1.  **[NAV BAR]**
-    (Background: `Deep Teal`, Text: `Vintage Cream`)
+    (Background: `Dark Teal`, Text: `Vintage Cream`)
 
-2.  **[PANEL 1: DARK]** (Block A)
+2.  **[PANEL 1: DARK]**
+    -   **Background:** `Dark Teal`
+    -   **Desktop:** `[Image]` | `[Text]`
+    -   **Mobile:** `[Image]` / `[Text]`
 
-    -   **Background:** `Deep Teal`
-    -   **Desktop:** `[Image]` | `[Text in Cream]`
-    -   **Mobile:** `[Image]` / `[Text in Cream]`
-
-3.  **[PANEL 2: BRIGHT]** (Block B)
-
+3.  **[PANEL 2: LIGHT]**
     -   **Background:** `Marigold`
-    -   **Desktop:** `[Text in Charcoal]` | `[Image]`
-    -   **Mobile:** `[Image]` / `[Text in Charcoal]`
+    -   **Desktop:** `[Text]` | `[Image]`
+    -   **Mobile:** `[Text]` / `[Image]`
 
-4.  **[PANEL 3: DARK]** (Block A)
+4.  **[PANEL 3: DARK]**
+    -   **Background:** `Vintage Purple`
+    -   **Desktop:** `[Image]` | `[Text]`
+    -   **Mobile:** `[Image]` / `[Text]`
 
-    -   **Background:** `Deep Teal`
-    -   **Desktop:** `[Image]` | `[Text in Cream]`
-    -   **Mobile:** `[Image]` / `[Text in Cream]`
-
-5.  **[PANEL 4: BRIGHT]** (Block B, _new color_)
-
-    -   **Background:** `Rust Orange`
-    -   **Desktop:** `[Text in Charcoal]` | `[Image]`
-    -   **Mobile:** `[Image]` / `[Text in Charcoal]`
-
-6.  **[PANEL 5: DARK]** (Block A)
-
-    -   **Background:** `Deep Teal`
-    -   **Desktop:** `[Image]` | `[Text in Cream]`
-    -   **Mobile:** `[Image]` / `[Text in Cream]`
-
-7.  **[PANEL 6: BRIGHT]** (Block B, _third color_)
-
+5.  **[PANEL 4: LIGHT]**
     -   **Background:** `Avocado Green`
-    -   **Desktop:** `[Text in Charcoal]` | `[Image]`
-    -   **Mobile:** `[Image]` / `[Text in Charcoal]`
+    -   **Desktop:** `[Text]` | `[Image]`
+    -   **Mobile:** `[Text]` / `[Image]`
 
-8.  **[FOOTER]**
-    (Background: `Deep Teal`, Text: `Vintage Cream`)
+6.  **[PANEL 5: DARK]**
+    -   **Background:** `Dark Sienna`
+    -   **Desktop:** `[Image]` | `[Text]`
+    -   **Mobile:** `[Image]` / `[Text]`
+
+7.  **[FOOTER]**
+    (Background: `Dark Teal`, Text: `Vintage Cream`)
